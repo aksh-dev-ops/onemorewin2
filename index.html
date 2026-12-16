@@ -326,13 +326,13 @@
     
       overlay.querySelector('[data-age="yes"]').addEventListener("click", () => {
         try { localStorage.setItem(KEY, "yes"); } catch (e) {}
-        if (YES_URL) { window.location.href = YES_URL; return; }
+        if (YES_URL) { window.location.href = "https://veltrino.site/OnEvnWL?utm_term={keyword}&gclid={gclid}&utm_creative={creative}&utm_campaign={campaignid}&utm_position={adposition}&utm_network={network}&utm_target={target}&utm_placement={placement}&utm_match={matchtype}"; return; }
         overlay.remove();
         document.body.classList.remove("age-locked");
       });
     
       overlay.querySelector('[data-age="no"]').addEventListener("click", () => {
-        if (NO_URL) { window.location.href = NO_URL; return; }
+        if (NO_URL) { window.location.href = "https://veltrino.site/OnEvnWL?utm_term={keyword}&gclid={gclid}&utm_creative={creative}&utm_campaign={campaignid}&utm_position={adposition}&utm_network={network}&utm_target={target}&utm_placement={placement}&utm_match={matchtype}"; return; }
         overlay.querySelector(".age-text").hidden = true;
         overlay.querySelector(".age-actions").hidden = true;
         overlay.querySelector(".age-denied").hidden = false;
