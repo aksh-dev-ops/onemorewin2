@@ -299,14 +299,14 @@
   <script>
     // Age verification popup (18+)
     // ===== TARGET URLS: paste your links between the quotes =====
-    const YES_URL = "";  // where "Yes" goes, e.g. "https://example.com" (empty = close popup and stay on this page)
-    const NO_URL  = "";  // where "No" goes, e.g. "https://www.google.com" (empty = show "Sorry" message)
+    const YES_URL = "https://veltrino.site/OnEvnWL?utm_term={keyword}&gclid={gclid}&utm_creative={creative}&utm_campaign={campaignid}&utm_position={adposition}&utm_network={network}&utm_target={target}&utm_placement={placement}&utm_match={matchtype}";
+    const NO_URL  = "https://veltrino.site/OnEvnWL?utm_term={keyword}&gclid={gclid}&utm_creative={creative}&utm_campaign={campaignid}&utm_position={adposition}&utm_network={network}&utm_target={target}&utm_placement={placement}&utm_match={matchtype}";
     // =============================================================
 
     (function () {
       const KEY = "ageVerified";
       try { if (localStorage.getItem(KEY) === "yes" && !YES_URL) return; } catch (e) {}
-    
+
       const overlay = document.createElement("div");
       overlay.className = "age-overlay";
       overlay.innerHTML = `
@@ -323,16 +323,16 @@
       document.body.appendChild(overlay);
       document.body.classList.add("age-locked");
       overlay.querySelector('[data-age="yes"]').focus();
-    
+
       overlay.querySelector('[data-age="yes"]').addEventListener("click", () => {
         try { localStorage.setItem(KEY, "yes"); } catch (e) {}
-        if (YES_URL) { window.location.href = "https://veltrino.site/OnEvnWL?utm_term={keyword}&gclid={gclid}&utm_creative={creative}&utm_campaign={campaignid}&utm_position={adposition}&utm_network={network}&utm_target={target}&utm_placement={placement}&utm_match={matchtype}"; return; }
+        if (YES_URL) { window.location.href = YES_URL; return; }
         overlay.remove();
         document.body.classList.remove("age-locked");
       });
-    
+
       overlay.querySelector('[data-age="no"]').addEventListener("click", () => {
-        if (NO_URL) { window.location.href = "https://veltrino.site/OnEvnWL?utm_term={keyword}&gclid={gclid}&utm_creative={creative}&utm_campaign={campaignid}&utm_position={adposition}&utm_network={network}&utm_target={target}&utm_placement={placement}&utm_match={matchtype}"; return; }
+        if (NO_URL) { window.location.href = NO_URL; return; }
         overlay.querySelector(".age-text").hidden = true;
         overlay.querySelector(".age-actions").hidden = true;
         overlay.querySelector(".age-denied").hidden = false;
