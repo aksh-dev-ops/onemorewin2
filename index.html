@@ -6,6 +6,29 @@
   <title>DriveSmart Driving School | Learn to Drive with Confidence</title>
   <meta name="description" content="DriveSmart Driving School offers certified instructors, flexible schedules and dual-control cars. Book your first driving lesson today.">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Age verification popup */
+    body.age-locked { overflow: hidden; }
+    .age-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(15, 20, 30, .85); backdrop-filter: blur(6px);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .age-modal {
+      background: #fff; border-radius: var(--radius); padding: 40px 32px;
+      max-width: 440px; width: 100%; text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+    }
+    .age-icon { font-size: 3rem; margin-bottom: 10px; }
+    .age-modal h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .age-text { color: var(--ink-soft); margin-bottom: 26px; }
+    .age-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .age-actions .btn { min-width: 140px; }
+    .age-actions[hidden], .age-text[hidden], .age-denied[hidden] { display: none; }
+    .btn-secondary { background: #eef0f5; color: var(--ink); }
+    .btn-secondary:hover { background: #dfe3ec; }
+    .age-denied { color: var(--brand-dark); font-weight: 600; margin-top: 6px; }
+  </style>
 </head>
 <body>
 
@@ -273,5 +296,48 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    // Age verification popup (18+)
+    // ===== TARGET URLS: paste your links between the quotes =====
+    const YES_URL = "";  // where "Yes" goes, e.g. "https://example.com" (empty = close popup and stay on this page)
+    const NO_URL  = "";  // where "No" goes, e.g. "https://www.google.com" (empty = show "Sorry" message)
+    // =============================================================
+
+    (function () {
+      const KEY = "ageVerified";
+      try { if (localStorage.getItem(KEY) === "yes" && !YES_URL) return; } catch (e) {}
+    
+      const overlay = document.createElement("div");
+      overlay.className = "age-overlay";
+      overlay.innerHTML = `
+        <div class="age-modal" role="dialog" aria-modal="true" aria-labelledby="age-title">
+          <div class="age-icon">🔞</div>
+          <h2 id="age-title">Are you 18 or older?</h2>
+          <p class="age-text">You must be 18 years of age or older to enter this website. Please confirm your age to continue.</p>
+          <div class="age-actions">
+            <button type="button" class="btn btn-primary" data-age="yes">Yes, I am 18+</button>
+            <button type="button" class="btn btn-secondary" data-age="no">No</button>
+          </div>
+          <p class="age-denied" hidden>Sorry, you must be 18 or older to access this website.</p>
+        </div>`;
+      document.body.appendChild(overlay);
+      document.body.classList.add("age-locked");
+      overlay.querySelector('[data-age="yes"]').focus();
+    
+      overlay.querySelector('[data-age="yes"]').addEventListener("click", () => {
+        try { localStorage.setItem(KEY, "yes"); } catch (e) {}
+        if (YES_URL) { window.location.href = YES_URL; return; }
+        overlay.remove();
+        document.body.classList.remove("age-locked");
+      });
+    
+      overlay.querySelector('[data-age="no"]').addEventListener("click", () => {
+        if (NO_URL) { window.location.href = NO_URL; return; }
+        overlay.querySelector(".age-text").hidden = true;
+        overlay.querySelector(".age-actions").hidden = true;
+        overlay.querySelector(".age-denied").hidden = false;
+      });
+    })();
+  </script>
 </body>
 </html>
